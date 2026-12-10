@@ -1,0 +1,40 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  annotations:
+    description: worker-bond1
+  name: wrk-bond1
+spec:
+  desiredState:
+    interfaces:
+    - link-aggregation:
+        mode: 802.3ad
+        port:
+        - ens2f1np1
+        - ens10f1np1
+      name: wrk-bond1
+      state: up
+      type: bond
+  nodeSelector:
+    kubernetes.io/hostname: <WORKER_NODE_FQDN>
+---
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  annotations:
+    description: worker-bond1-br0
+  name: wrk-bond1-br0
+spec:
+  desiredState:
+    interfaces:
+    - bridge:
+        options:
+          stp:
+            enabled: false
+        port:
+        - name: wrk-bond1
+      name: br0
+      state: up
+      type: linux-bridge
+  nodeSelector:
+    kubernetes.io/hostname: <WORKER_NODE_FQDN>

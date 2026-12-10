@@ -1,0 +1,36 @@
+apiVersion: v1
+baseDomain: <BASE_DOMAIN>
+compute:
+- hyperthreading: Enabled
+  name: worker
+  replicas: 0
+controlPlane:
+  hyperthreading: Enabled
+  name: master
+  replicas: 3
+metadata:
+  name: <CLUSTER_NAME>
+networking:
+  clusterNetwork:
+  - cidr: 10.144.0.0/14
+    hostPrefix: 24
+  networkType: OVNKubernetes
+  serviceNetwork:
+  - 172.36.0.0/16
+platform:
+  none: {}
+fips: false
+pullSecret: '{"auths":{"<MIRROR_REGISTRY_FQDN>:8443":{"auth":"<BASE64_ENCODED_AUTH>"}}}'
+sshKey: |
+  ssh-rsa <SSH_PUBLIC_KEY> bastion@<BASE_DOMAIN>
+ImageContentSources:
+  - mirrors:
+    - <MIRROR_REGISTRY_FQDN>:8443/openshift/release
+    source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
+  - mirrors:
+    - <MIRROR_REGISTRY_FQDN>:8443/openshift/release-images
+    source: quay.io/openshift-release-dev/ocp-release
+additionalTrustBundle: |
+  -----BEGIN CERTIFICATE-----
+  <MIRROR_REGISTRY_CA_CERT>
+  -----END CERTIFICATE-----

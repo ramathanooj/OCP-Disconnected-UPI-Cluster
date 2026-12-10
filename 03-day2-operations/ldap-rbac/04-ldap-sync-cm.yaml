@@ -1,0 +1,44 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: ldap-group-syncer
+  namespace: ldap-sync
+data:
+  ldap-group-sync.yaml: |
+    kind: LDAPSyncConfig
+    apiVersion: v1
+    url: ldap://<LDAP_SERVER_IP>:389
+    bindDN: "CN=<SERVICE_ACCOUNT>,OU=<SERVICE_OU>,DC=example,DC=com"
+    bindPassword:
+      file: "/etc/secrets/bindPassword"
+    insecure: true
+    rfc2307:
+        usersQuery:
+            baseDN: "DC=example,DC=com"
+            scope: sub
+            derefAliases: never
+            pageSize: 0
+        userUIDAttribute: dn
+        userNameAttributes: [ sAMAccountName ]
+        groupsQuery:
+            baseDN: "OU=Groups,DC=example,DC=com"
+            scope: sub
+            derefAliases: never
+            pageSize: 0
+            filter: (objectclass=group)
+        groupUIDAttribute: dn
+        groupNameAttributes: [ sAMAccountName ]
+        groupMembershipAttributes: [ member ]
+---
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: ldap-group-syncer-whitelist
+  namespace: ldap-sync
+  labels:
+    app: cronjob-ldap-group-sync
+data:
+  whitelist.txt: |
+    CN=ocpentadmin,OU=Rights,OU=Groups,DC=example,DC=com
+    CN=ocpentappadmin,OU=DistributionList,OU=Groups,DC=example,DC=com
+    CN=ocpentappview,OU=DistributionList,OU=Groups,DC=example,DC=com

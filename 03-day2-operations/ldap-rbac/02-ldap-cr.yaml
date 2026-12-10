@@ -1,0 +1,24 @@
+apiVersion: config.openshift.io/v1
+kind: OAuth
+metadata:
+  name: cluster
+spec:
+  identityProviders:
+  - name: ldapidp
+    mappingMethod: claim
+    type: LDAP
+    ldap:
+      attributes:
+        id:
+        - sAMAccountName
+        email:
+        - mail
+        name:
+        - cn
+        preferredUsername:
+        - sAMAccountName
+      bindDN: "CN=<SERVICE_ACCOUNT>,OU=<SERVICE_OU>,DC=example,DC=com"
+      bindPassword:
+        name: ldap-secret
+      insecure: true
+      url: "ldap://<LDAP_SERVER_IP>/dc=example,dc=com?sAMAccountName"

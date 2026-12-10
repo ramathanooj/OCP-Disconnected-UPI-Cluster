@@ -1,0 +1,20 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  annotations:
+    description: mst01-bond0-br0
+  name: mst01-bond0-br0
+spec:
+  desiredState:
+    interfaces:
+    - bridge:
+        options:
+          stp:
+            enabled: false
+        port:
+        - name: bond0
+      name: br0
+      state: up
+      type: linux-bridge
+  nodeSelector:
+    kubernetes.io/hostname: <MASTER_NODE_FQDN>

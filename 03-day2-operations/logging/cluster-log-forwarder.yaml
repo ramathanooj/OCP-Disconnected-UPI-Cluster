@@ -1,0 +1,62 @@
+apiVersion: observability.openshift.io/v1
+kind: ClusterLogForwarder
+metadata:
+  name: instance
+  namespace: openshift-logging
+spec:
+  managementState: Managed
+  collector:
+    resources:
+      limits:
+        memory: 24Gi
+      requests:
+        memory: 1Gi
+    tolerations:
+    - effect: NoSchedule
+      operator: Exists
+  serviceAccount:
+    name: lokisa
+  filters:
+  - kubeAPIAudit:
+      omitStages:
+        - RequestReceived
+      rules:
+        - level: Metadata
+    name: filter-audit-metadata
+    type: kubeAPIAudit
+  outputs:
+  - name: log-siem
+    type: syslog
+    syslog:
+      rfc: RFC3164
+      url: udp://<SIEM_SERVER_IP>:514
+  - name: default-lokistack
+    type: lokiStack
+    lokiStack:
+      authentication:
+        token:
+          from: serviceAccount
+      target:
+        name: logging-loki
+        namespace: openshift-logging
+    tls:
+      ca:
+        key: service-ca.crt
+        configMapName: openshift-service-ca.crt
+  pipelines:
+  - filterRefs:
+    - filter-audit-metadata
+    name: to-lokistack
+    inputRefs:
+    - application
+    - infrastructure
+    - audit
+    outputRefs:
+    - default-lokistack
+  - filterRefs:
+    - filter-audit-metadata
+    inputRefs:
+    - audit
+    name: forward-logs
+    outputRefs:
+    - log-siem

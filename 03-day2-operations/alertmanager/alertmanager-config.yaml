@@ -1,0 +1,31 @@
+global:
+  http_config:
+    proxy_from_environment: true
+inhibit_rules:
+  - equal:
+      - namespace
+      - alertname
+    source_matchers:
+      - severity = critical
+    target_matchers:
+      - severity =~ warning|info
+  - equal:
+      - namespace
+      - alertname
+    source_matchers:
+      - severity = warning
+    target_matchers:
+      - severity = info
+receivers:
+  - name: enterprise-email
+    email_configs:
+      - to: <ADMIN_EMAIL>
+        from: <SENDER_EMAIL>
+        smarthost: '<SMTP_SERVER_IP>:25'
+        require_tls: false
+        send_resolved: true
+  - name: Webhook
+    webhook_configs:
+      - url: 'http://<WEBHOOK_HOST_IP>:8000/webhook'
+        http_config:
+          bearer_token: <BEARER_TOKEN>
