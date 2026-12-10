@@ -1,0 +1,82 @@
+apiVersion: forklift.konveyor.io/v1beta1
+kind: Provider
+metadata:
+  name: vcenter-ent
+  namespace: openshift-mtv
+spec:
+  type: vsphere
+  url: https://<VCENTER_FQDN>/sdk
+  secret:
+    name: vcenter-ent-credentials
+    namespace: openshift-mtv
+  settings:
+    vddkInitImage: <MIRROR_REGISTRY_FQDN>:8443/mtv/vddk:latest
+---
+apiVersion: forklift.konveyor.io/v1beta1
+kind: NetworkMap
+metadata:
+  name: ent-network-map
+  namespace: openshift-mtv
+spec:
+  map:
+    - destination:
+        name: <TARGET_NAD_NAME>
+        namespace: <TARGET_VM_NAMESPACE>
+        type: multus
+      source:
+        name: <VMWARE_PORT_GROUP_NAME>
+  provider:
+    destination:
+      name: host
+      namespace: openshift-mtv
+    source:
+      name: vcenter-ent
+      namespace: openshift-mtv
+---
+apiVersion: forklift.konveyor.io/v1beta1
+kind: StorageMap
+metadata:
+  name: ent-storage-map
+  namespace: openshift-mtv
+spec:
+  map:
+    - destination:
+        storageClass: ocs-storagecluster-ceph-rbd
+      source:
+        name: <VMWARE_DATASTORE_NAME>
+  provider:
+    destination:
+      name: host
+      namespace: openshift-mtv
+    source:
+      name: vcenter-ent
+      namespace: openshift-mtv
+---
+apiVersion: forklift.konveyor.io/v1beta1
+kind: Plan
+metadata:
+  name: ent-vm-migration-plan
+  namespace: openshift-mtv
+spec:
+  archived: false
+  description: Migrate enterprise VMs from VMware vCenter to OpenShift Virtualization
+  map:
+    network:
+      name: ent-network-map
+      namespace: openshift-mtv
+    storage:
+      name: ent-storage-map
+      namespace: openshift-mtv
+  preserveStaticIPs: true
+  provider:
+    destination:
+      name: host
+      namespace: openshift-mtv
+    source:
+      name: vcenter-ent
+      namespace: openshift-mtv
+  targetNamespace: <TARGET_VM_NAMESPACE>
+  vms:
+    - name: <SOURCE_VM_NAME_01>
+    - name: <SOURCE_VM_NAME_02>
+  warm: false
