@@ -56,12 +56,15 @@ Deployment, disconnected installation, minor-version upgrade, and Day-2 operatio
 
 ---
 
-## Reference Documentation
-
-* [Consulting Engagement Report — Implementation of Mumbai ACM-DR Cluster on OCP 4.19 (PDF)](./docs/CER-VIL-MUMBAI-ACMDR.pdf)
 
 ---
 
 ## Reference Documentation
 
-* [OCP Cluster Config (PDF)](./docs/OCP-Cluster-Config.pdf)
+* [OCP Cluster Config & Consulting Engagement Report (Google Drive — Restricted Access)](https://drive.google.com/file/d/1wTaeicScnjbBnKtRENw9S4n6Iw9_nsUN/view?usp=drive_link)
+
+---
+
+## Reference Documentation
+
+* [OCP Cluster Config & Consulting Engagement Report (Google Drive — Restricted Access)](https://drive.google.com/file/d/1wTaeicScnjbBnKtRENw9S4n6Iw9_nsUN/view?usp=drive_link)
