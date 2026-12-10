@@ -61,10 +61,7 @@ Deployment, disconnected installation, minor-version upgrade, and Day-2 operatio
 
 ## Reference Documentation
 
-* [OCP Cluster Config & Consulting Engagement Report (Google Drive — Restricted Access)](https://drive.google.com/file/d/1wTaeicScnjbBnKtRENw9S4n6Iw9_nsUN/view?usp=drive_link)
-
+* [OCP ACM Cluster Configuration (Google Drive — Restricted Access)](https://drive.google.com/file/d/1wTaeicScnjbBnKtRENw9S4n6Iw9_nsUN/view?usp=drive_link)
+* [OCP-V Migration Configuration (Google Drive - Restricted Access)](https://drive.google.com/file/d/1rWRxEZ5RjkJez45nm2gmqSqm-IrIRwbp/view?usp=drive_link)
 ---
 
-## Reference Documentation
-
-* [OCP Cluster Config & Consulting Engagement Report (Google Drive — Restricted Access)](https://drive.google.com/file/d/1wTaeicScnjbBnKtRENw9S4n6Iw9_nsUN/view?usp=drive_link)
