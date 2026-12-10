@@ -1,0 +1,9 @@
+apiVersion: ramendr.openshift.io/v1alpha1
+kind: DRPolicy
+metadata:
+  name: dr-policy-5m
+spec:
+  drClusters:
+    - <DC_CLUSTER_NAME>
+    - <DR_CLUSTER_NAME>
+  schedulingInterval: 5m

@@ -1,0 +1,55 @@
+apiVersion: submariner.io/v1alpha1
+kind: Broker
+metadata:
+  name: submariner-broker
+  namespace: dc-dr-cluster-broker
+spec:
+  globalnetEnabled: false
+---
+apiVersion: addon.open-cluster-management.io/v1alpha1
+kind: ManagedClusterAddOn
+metadata:
+  name: submariner
+  namespace: <DC_CLUSTER_NAME>
+spec:
+  installNamespace: submariner-operator
+---
+apiVersion: addon.open-cluster-management.io/v1alpha1
+kind: ManagedClusterAddOn
+metadata:
+  name: submariner
+  namespace: <DR_CLUSTER_NAME>
+spec:
+  installNamespace: submariner-operator
+---
+apiVersion: submarineraddon.open-cluster-management.io/v1alpha1
+kind: SubmarinerConfig
+metadata:
+  name: submariner
+  namespace: <DC_CLUSTER_NAME>
+spec:
+  airGappedDeployment: true
+  insecureBrokerConnection: true
+  gatewayConfig:
+    gateways: 1
+  subscriptionConfig:
+    source: cs-redhat-operator-index
+    sourceNamespace: openshift-marketplace
+    channel: stable-0.21
+    InstallPlanApproval: Manual
+---
+apiVersion: submarineraddon.open-cluster-management.io/v1alpha1
+kind: SubmarinerConfig
+metadata:
+  name: submariner
+  namespace: <DR_CLUSTER_NAME>
+spec:
+  airGappedDeployment: true
+  insecureBrokerConnection: true
+  gatewayConfig:
+    gateways: 1
+  subscriptionConfig:
+    source: cs-redhat-operator-index
+    sourceNamespace: openshift-marketplace
+    channel: stable-0.21
+    InstallPlanApproval: Manual

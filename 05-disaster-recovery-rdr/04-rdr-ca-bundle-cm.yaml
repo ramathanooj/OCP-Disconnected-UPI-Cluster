@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rdr-ca-bundle
+  namespace: openshift-config
+data:
+  ca-bundle.crt: |
+    -----BEGIN CERTIFICATE-----
+    <PRIMARY_DC_INGRESS_CA_CERT>
+    -----END CERTIFICATE-----
+    -----BEGIN CERTIFICATE-----
+    <SECONDARY_DR_INGRESS_CA_CERT>
+    -----END CERTIFICATE-----
+    -----BEGIN CERTIFICATE-----
+    <ACM_HUB_INGRESS_CA_CERT>
+    -----END CERTIFICATE-----

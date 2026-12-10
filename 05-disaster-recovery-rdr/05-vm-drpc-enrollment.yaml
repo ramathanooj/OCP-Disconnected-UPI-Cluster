@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: poc-dr1
+  labels:
+    drtest: "true"
+---
+apiVersion: ramendr.openshift.io/v1alpha1
+kind: DRPlacementControl
+metadata:
+  name: poc-dr1
+  namespace: openshift-dr-ops
+spec:
+  drPolicyRef:
+    name: dr-policy-5m
+  placementRef:
+    kind: Placement
+    name: poc-dr1-placement
+    namespace: openshift-dr-ops
+  preferredCluster: <DC_CLUSTER_NAME>
+  pvcSelector:
+    matchLabels:
+      drtest: "true"
