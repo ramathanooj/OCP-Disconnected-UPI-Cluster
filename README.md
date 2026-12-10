@@ -53,3 +53,15 @@ Deployment, disconnected installation, minor-version upgrade, and Day-2 operatio
    ```bash
    oc adm upgrade --allow-explicit-upgrade \
      --to-image <MIRROR_REGISTRY_FQDN>:8443/ocp41917/openshift/release-images@sha256:<RELEASE_SHA256>
+
+---
+
+## Reference Documentation
+
+* [Consulting Engagement Report — Implementation of Mumbai ACM-DR Cluster on OCP 4.19 (PDF)](./docs/CER-VIL-MUMBAI-ACMDR.pdf)
+
+---
+
+## Reference Documentation
+
+* [OCP Cluster Config (PDF)](./docs/OCP-Cluster-Config.pdf)
